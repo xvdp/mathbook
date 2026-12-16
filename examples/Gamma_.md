@@ -4,13 +4,12 @@
 requires numpy matplotlib scipy sympy torch
 - sympy and torch could be removed but theres various versions of the gamma function here, some use torch some sympy.
 
-A couple years ago I asked myself, could someone with only highschool maths understand Riemann's hypothesis? As I read it I had to look up a few things and I jotted them down informally. When one reads about it in the general literature, the crux is rarely discussed, instead it is mostly treated as a subject of reverence. While deeply understanding primes, series, analysis and complex fields does require formal teaching, most of the intuition is reachable without so much fuss.
-
+A couple years ago I asked myself, could someone with only highschool maths understand Riemann's hypothesis? As I read it I had to look up a few things and I jotted them down informally. When one reads about it in the general literature, the crux is rarely discussed, instead it is mostly treated as a subject of reverence. While deeply understanding primes, series, analysis and complex fields does require formal teaching, most of the intuition is reachable without so much fuss. Here are some of the notes I took, formally there are plenty of holes, but helped me understand the trail of logic.
 
 
 ## $\pi(n)$, intuition on prime counting,  Gauss and Legendre
 
-Before, a quick note on primes. It was a 16 yr old Gauss who first came up with the intuition that primes were probabilistically distributed. Famously although not necessarily in this order, he extended the existing computation of primes to $n\leq3,000,000$, built a step function, then observed that the curve appeared to be $\frac{n}{\ln n}$.
+Before, a quick note on primes. 16 yr old Gauss came up with the intuition that primes were probabilistically distributed. Famously although not necessarily in this order, he extended the existing computation of primes to $n\leq3,000,000$, built a step function, then observed that the curve appeared to be $\frac{n}{\ln n}$.
 
 
 <details class="mathbook-drawing">
@@ -193,7 +192,7 @@ Would he have seen the similarity to Bernoulli's compound interest in the revers
 
 $$ e^x=\lim_{n\to\infty} \left(1-\frac{x}{n}\right)^n,$$
 
-or simply computed mean prime gaps and seen that multiplying $n\cdot e$ linearly increased them concluding that the gap tends to to $\ln(n)$? It has to be noted that between when John Napier first described them and the invention of the mechanical calculator, doing arithmetic with logarithms was ubuquitous. 
+or simply computed mean prime gaps and seen that multiplying $n\cdot e$ linearly increased them concluding that the gap tends to to $\ln(n)$? It has to be noted that between when John Napier first described them and the invention of the mechanical calculator, doing arithmetic with logarithms was ubiquitous. 
 
 Gauss would have also been aware of Euler's product mapping primes to natural numbers, which later Riemann used as first stepping stone in his eponymous hypothesis, 
 
@@ -211,15 +210,15 @@ sieves the first couple of primes, and finally
 
 $$\prod_{p=2}^\infty \left(1-\frac{1}{p}\right)\zeta(s)= 1.$$
 
-The first time I read this it looked like magic, then as soon as I visualized it in the mind's eye it becomes evident and I wondered how I didn't see it before. The apparent initial difficulty followed by an apparent subsequent ease exists in every domain of knowledge, yet the flip is nowhere as fast as in maths, from magic to evident in a moment. What is that? 
+The first time one reads this it can look like magic, then as soon as one visualizes it in the mind's eye it becomes evident and one wonders how one didn't see it before. The apparent initial difficulty followed by an apparent subsequent ease exists in every domain of knowledge, yet the flip is nowhere as fast as in maths, from magic to evident in a moment. What is that? 
 
-Voltaire defined an idea as an image that is painted in one's mind. Mathematical logic is fundamental to proving something, but understanding involves allowing to paint itself in the mind. Is it in that less defined field that intuitions come from?
+Voltaire defined an idea as an image that is painted in one's mind. Mathematical logic is fundamental, but understanding involves allowing the concept to paint itself in the mind. Is it in that less defined field that intuitions come from?
 
 Concurrently with Gauss, Legendre also proposed the logarithmic decay of primes, initally 
 
 $$\pi(n) = \frac{n}{\ln \space n}.$$
 
-then subsequently correcting it towards an estimate of and then then the logarithmic integral. Like many ideas before and since, it was 'recalled' by more than one mind at once.
+then subsequently correcting it towards an estimate of and then then the logarithmic integral. Like many ideas before and since, it was *recalled* (using Plato's assertion that mathematics is not learned but recalled since once proved it is true until the end of the universe, and always was) by more than one mind at once.
 
 
 ## Back to $\Gamma$,  a function that doesnt cease to amaze me.
@@ -259,7 +258,7 @@ $$\frac{\pi}{4} =\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\c
 Wallis' was older conteporary of Newton, extended Cavelieri's integration methods in Arithmetica Infinitorum, 1656. https://mathworld.wolfram.com/WallisFormula.html, coined terms *interpolation* as well as the use of $\infty$. 
 
 
-In studying cuves of form $y=( 1-x^2)^n, n \in \mathbb{Z}$ extending Cavalieri quadrature which had establiehed that for whole number exponents
+In studying cuves of form $y=( 1-x^2)^n, n \in \mathbb{Z}$ extending Cavalieri quadrature which had established that for whole number exponents
 
 $$\int_0^1x^n dx = \frac{1}{1+n}$$
 
@@ -292,7 +291,7 @@ Wallis built a table of reciprocals to integrals $W(p,q) = \frac{1}{I(p,q)}$ con
 |3/2 | 1/3 □ | 1 | 4/3 □ | 5/2 | 8/3 □ | 35/8|
 | 2 | 3/8 | 1 | 15/8 | 3 | 35/8 | 6|
 
-In this table  $W(\frac{1}{2},\frac{1}{2}) = □$. Glossing over the interpolation,
+In this table  $W(\frac{1}{2},\frac{1}{2}) = □$. Glossing over the steps, the interpolation resulted in
 
 $$I(\frac{1}{2},\frac{1}{2}) = \frac{1}{□}=\int_0^1(1-x^2)^{1/2}dx =\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}\cdot...= \frac{\pi}{4}$$
 
@@ -498,7 +497,7 @@ $$\Gamma(1/2)= \sqrt{\pi}$$
 $$\Gamma(-1/2) = \Gamma(1/2) /(-1/2) = -2\sqrt{\pi}$$
 
 
-Gamma function as it reads in Riemann's paper uses Gauss's notation $\prod$ instead of Legendre's $\Gamma$
+Gamma function as it reads in Riemann's paper uses Gauss's notation $\prod$ instead of Legendre's $\Gamma$, see https://mathworld.wolfram.com/GammaFunction.html for the difference.
 
 $$\int_0^\infty x^{s-1}e^{-nx} dx = \frac{\prod(s-1)}{n^s},$$
 

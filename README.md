@@ -2,8 +2,6 @@
 
 A very simple static jupyter notebook to .md and .md to jupyter notebook.
 
-
-After install:
 ```bash
 # clone then
 pip install .
@@ -11,7 +9,7 @@ cd examples/
 jupyter mathbook Gamma_.md --force  # outputs `Gamma_.ipynb`, copies plots back to `.md`
 # notebook requires numpy torch sympy to complete. 
 ```
-Generates 
+[examples/Gamma_.md](examples/Gamma_.md)
 
 
 Adds 2 commands to bash
