@@ -477,10 +477,10 @@ Meromorphic Functions are functions that are holomorphic everywhere in their dom
 
 $$ \Gamma(s) = \int_0^\infty x^{s-1}e^{-x} dx,\quad \text{Converges in }Re(s) >0,$$
 
+$$\Gamma(s) =  \int_0^\infty t^{s-1}e^{-t} dt =  [- t^{s-1}e^{-t}]_0^\infty + (s-1)\int_0^\infty t^{s-2}e^{-t} d$$
 
-$$
-\Gamma(s) =  \int_0^\infty t^{s-1}e^{-t} dt =  [- t^{s-1}e^{-t}]_0^\infty + (s-1)\int_0^\infty t^{s-2}e^{-t} d$$
 $$\Gamma(s)= 0 + (s-1)\int_0^\infty t^{s-2}e^{-t} dt $$
+
 $$\Gamma(s)= (s-1)\Gamma(s-1) =  \frac {\Gamma(s+1)} {s} .$$
 
 
@@ -488,14 +488,19 @@ $$\Gamma(1/2) = \int_0^{\infty} t^{-1/2} e^{-t} dt  = 2\int_0^{\infty} e^{-x^2} 
 $$
 
 $\Gamma$ mirror
+
 $$\Gamma(s)\Gamma(1-s) = \pi/\sin(\pi s)$$
+
 $$\Gamma(1/2)\Gamma(1-1/2) = \Gamma(1/2)^2 = \pi/\sin(\pi/2) = \pi$$
+
 $$\Gamma(1/2)= \sqrt{\pi}$$
+
 $$\Gamma(-1/2) = \Gamma(1/2) /(-1/2) = -2\sqrt{\pi}$$
 
 
 Gamma function as it reads in Riemann's paper uses Gauss's notation $\prod$ instead of Legendre's $\Gamma$
-$$ \int_0^\infty x^{s-1}e^{-nx} dx = \frac{\prod(s-1)}{n^s},$$
+
+$$\int_0^\infty x^{s-1}e^{-nx} dx = \frac{\prod(s-1)}{n^s},$$
 
 $$\text{let } u = nx, \text{ then } \frac{du}{dx} = n , \text{ and } dx = \frac{du}{n}$$
 
@@ -505,6 +510,7 @@ $n$ has to be extracted $s$ times, hence:
 $$  \frac{ \Gamma(s)}{n^s} = \frac{1}{n^s}\int_0^\infty t^{s-1}e^{-t} dt,$$
 
 ### Analytic continuation of Gamma
+
 $$\Gamma(s) = \frac {\Gamma(s+1)} {s}$$
 $$\Gamma(s) = \frac {\frac{\Gamma(s+2)}{s+1}} {s} = \frac{\Gamma(s+2)} {s^2 + s}$$
 $$\Gamma(s) = \frac {\frac{\frac{\Gamma(s+3)}{s+2}}{s+1}} {s} = \frac{\Gamma(s+3)} {s(s+1)(s+2)} = \frac{\Gamma(s+3)}{\prod_{n=0}^2(s + n)},\text{ if  3+s > 1}$$
@@ -517,6 +523,7 @@ $$\Gamma(s) = \int_0^\infty x^{s-1}e^{-x} dx \equiv \int_0^1(-\ln t)^{s-1} dt $$
 let $u =- \ln t \rightarrow t=e^{-u}, \qquad u=\infty: e^{-\infty} = 0, \quad u=0: e^{0} = 1$
 
 $dt = -e^{-u} du$
+
 $$\int_0^1(-\ln t)^{s-1} dt = \int_\infty^0 u^{s-1} e^{-u} (-du)= \int_0^\infty u^{s-1} e^{-u} du$$
 
 
