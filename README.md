@@ -1,30 +1,42 @@
 # mathbook .ipynb $\leftrightarrow$ .md
 
-Linux bash jupyter notebook management.
+A very simple static jupyter notebook to .md and .md to jupyter notebook.
 
-1. `jupyter mathbook <file.{md, ipynb}>`: bidirectional conversion of .ipynb to static mirror .md
-2. `jupyter kernels [args]`: list or stop hanging kernels (not to be confused with `jupyter kernel` which starts a new kernel).
 
+After install:
+```bash
+# clone then
+pip install .
+cd examples/
+jupyter mathbook Gamma_.md --force  # outputs `Gamma_.ipynb`, copies plots back to `.md`
+# notebook requires numpy torch sympy to complete. 
+```
+Generates 
+
+
+Adds 2 commands to bash
+```python
+jupyter mathbook <file.{md, ipynb}> # bidirectional conversion, .ipynb <-> .md static mirror
+jupyter kernels [args] # list or stop hanging kernels (!= `jupyter kernel` which starts a new kernel).
+```
 
 ### 1. `jupyter mathbook <file>.<md|ipynb>`
 
-Static jupyter notebooks. Built to prevent hanging kernels and avoid .ipynb execution state mess in git.
+Built to prevent hanging kernels and avoid .ipynb execution state mess in git.
 
-`pip install .` adds `jupyter mathbook` and `jupyter kernels` bash commands.
-
-Write markdown .md file with ```python```  code fences, or start with .ipynb, and run
 ```bash
+# freeze a .ipynb for distribution, see example
 jupyter mathbook <file>.ipynb   # copies outputs to: <file>.md
-# or
-jupyter mathbook <file>.md      # creates and runs <file>.ipynb, and copies outputs to <file>.md
-```
-* On failure, `<file>_partial.ipynb` and `.md` up to failed cell are written.
-* Subsequent successful rerun overwites `<file>.ipynb` and `<file>.md`, and removes partials
 
-If opposite md<->ipynb exists nothing is run unless:
-```bash
+# or write ```python``` fences and run
+jupyter mathbook <file>.md      # creates and runs <file>.ipynb, and copies outputs to <file>.md
+
+# On failure, `<file>_partial.ipynb` and `.md` up to failed cell are written.
+# Subsequent successful rerun overwites `<file>.ipynb` and `<file>.md`, and removes partials
+
+# If opposite md<->ipynb exists nothing is run unless:
 jupyter mathbook <file>.{ipynb|md} --force  # Overwrites old
-jupyter mathbook <file>.ipynb --force  --no-mirror # restores unrun state on .md
+jupyter mathbook <file>.ipynb --force  --no-mirror # restores .md to unrun state
 ```
 ### Other optional args
 ```bash
@@ -49,12 +61,6 @@ After any of these:
 * `<file>_partial.` files are written and the failure banner prints.
 * `<file>.ipynb`, `<file>.md` and the images stay unchanged.
 
-
-Example
-```bash
-# TODO add examples
-# cd examples && jupyter mathbook TheoremaEgregium.md
-```
 
 ### 2. `jupyter kernels`
 Utility to inspect and/or shutdown jupyter kernels.
