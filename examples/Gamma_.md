@@ -185,7 +185,9 @@ Sieving primes from 2 to 100 by<br>
 
 <!-- /outputs -->
 
-so  $$\pi(n) \approx n\cdot \prod_{p\leq\sqrt{n}} \left(1-\frac{1}{p}\right).$$
+so 
+
+$$\pi(n) \approx n\cdot \prod_{p\leq\sqrt{n}} \left(1-\frac{1}{p}\right).$$
 
 Would he have seen the similarity to Bernoulli's compound interest in the reverse sense, decaying, and from that reached for logarithms?
 
@@ -198,17 +200,25 @@ Gauss would have also been aware of Euler's product mapping primes to natural nu
 $$\zeta(s)=\sum_{n=1}^\infty\frac{1}{n^s}= \prod_p \frac{1}{1-p^{-s}}.$$
 
 After musing about intuition and Erathostenes sieve, one can see that the same sieve could also have played a role in Euler's mapping $\zeta$ from the sum of fractions of all natural numbers to the product of all of primes,  i.e. since 
+
 $$\zeta(s)=\sum_{n=1}^\infty\frac{1}{n^s}= 1 + \frac{1}{2^s} + \frac{1}{3^s}+ \frac{1}{4^s}+...\qquad\text{ then }\qquad \frac{1}{2}\zeta(s)= \frac{1}{2^s} + \frac{1}{6^s}+ \frac{1}{8^s}+...$$
+
 so 
-$$ \left(1-\frac{1}{2}\right)\left(1-\frac{1}{3}\right)\zeta(s)= 1+\frac{1}{5}+\frac{1}{7}+\frac{1}{11}+\frac{1}{13}+...$$
+
+$$\left(1-\frac{1}{2}\right)\left(1-\frac{1}{3}\right)\zeta(s)= 1+\frac{1}{5}+\frac{1}{7}+\frac{1}{11}+\frac{1}{13}+...$$
+
 sieves the first couple of primes, and finally
 
-$$ \prod_{p=2}^\infty \left(1-\frac{1}{p}\right)\zeta(s)= 1.$$
+$$\prod_{p=2}^\infty \left(1-\frac{1}{p}\right)\zeta(s)= 1.$$
+
 The first time I read this it looked like magic, then as soon as I visualized it in the mind's eye it becomes evident and I wondered how I didn't see it before. The apparent initial difficulty followed by an apparent subsequent ease exists in every domain of knowledge, yet the flip is nowhere as fast as in maths, from magic to evident in a moment. What is that? 
 
 Voltaire defined an idea as an image that is painted in one's mind. Mathematical logic is fundamental to proving something, but understanding involves allowing to paint itself in the mind. Is it in that less defined field that intuitions come from?
 
-Concurrently with Gauss, Legendre also proposed the logarithmic decay of primes, initally $$\pi(n) = \frac{n}{\ln \space n}.$$
+Concurrently with Gauss, Legendre also proposed the logarithmic decay of primes, initally 
+
+$$\pi(n) = \frac{n}{\ln \space n}.$$
+
 then subsequently correcting it towards an estimate of and then then the logarithmic integral. Like many ideas before and since, it was 'recalled' by more than one mind at once.
 
 
@@ -221,11 +231,12 @@ The contitinuous product was described by Euler in 1729 in
 
 
 Starting from
-$$  n! =n\cdot (n-1)\cdot(n-2)\cdot... \cdot2\cdot1,\qquad 1,2,6,24,120,...$$
+$$n! =n\cdot (n-1)\cdot(n-2)\cdot... \cdot2\cdot1,\qquad 1,2,6,24,120,...$$
 
 Euler muses that $1+2+6+24+120+...$, would behave like a geometric progression, which leads him to
 
 $$n! = \frac{1 \cdot 2^n}{1 + n}  \cdot  \frac{2^{1-n} \cdot 3^2}{2 + n}  \cdot  \frac{3^{1-n} \cdot 4^n}{3 + n}  \cdot  \frac{4^{1-n} \cdot 5^n}{4 + n} ...$$
+
 Expanding the first terms which do converge but impractially slowly,
 
 
@@ -239,6 +250,7 @@ Setting the $n=\frac{1}{2}$
 $$\Gamma(1/2) = \frac{1}{2}! =\sqrt{{\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}}\cdot...}$$
 
 Euler realized she similarity with Wallis's result of the integration of the quarter circle
+
 $$\frac{\pi}{4} =\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}\cdot...$$
 
 
@@ -248,21 +260,28 @@ Wallis' was older conteporary of Newton, extended Cavelieri's integration method
 
 
 In studying cuves of form $y=( 1-x^2)^n, n \in \mathbb{Z}$ extending Cavalieri quadrature which had establiehed that for whole number exponents
-$$\int_0^1x^n dx = \frac{1}{1+n} $$
+
+$$\int_0^1x^n dx = \frac{1}{1+n}$$
+
 Wallis  derived a recurrent form of the integration,
 
 $$I(0)=\int_0^1 (1-x^2)^0 dx = \int_0^1 1 dx = 1, \qquad
 I(1)=\int_0^1 (1-x^2)^1 dx = 1 - \frac{1}{3} = \frac{2}{3}$$ 
 $$I(2)=\int_0^1 (1-x^2)^2 dx = \int_0^1 1-2x^2+x^4 dx = 1 - \frac{2}{3} + \frac{1}{5} = \frac{8}{15}$$
+
 for any integer $n>=1$,  
 
 $$I(n) = \int_0^1 (1-x^2)^n dx  = \frac{2}{3} \cdot\frac{4}{5}\cdot\frac{6}{7}\cdot\frac{8}{9} \cdot\frac{10}{11}\cdot\cdot\cdot\frac{2n}{(2n+1)} =  \frac{(2n)!!}{(2n+1)!!}$$
 
 
 The method only worked or whole powers, to solve half exponents it continues with
+
 $$I(p,q) = \int_0^1 (1-x^{1/p})^q dx, \qquad\text{e.g. for } p = \frac{1}{2}, \space  q = n,\quad I(p,q) = \int_0^1 (1-x^2)^n dx$$
 
-expanding the polylomials and leveraging Cavalieri's rule $$\int_0^1 x^{k/p} \, dx = \frac{1}{\frac{k}{p} + 1} = \frac{p}{p + k}$$
+expanding the polylomials and leveraging Cavalieri's rule 
+
+$$\int_0^1 x^{k/p} \, dx = \frac{1}{\frac{k}{p} + 1} = \frac{p}{p + k}$$
+
 Wallis built a table of reciprocals to integrals $W(p,q) = \frac{1}{I(p,q)}$ conjecturing that the half powers could be *interpolated*
 |q \ p | -1/2 | 0 | 1/2 | 1 | 3/2 | 2 |
 |---|---|---|---|---|---|---|
