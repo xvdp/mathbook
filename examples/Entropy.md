@@ -23,7 +23,9 @@ Max entropy between states occurs when every state has equal probablity, $1/2$ f
 On the figures **a., b**., I chose instead the natural base $k = \frac{1}{\ln e} = 1$. The shared axis verifies that if $k=\frac{1}{\ln(2)}$ and $k=\frac{1}{\ln(3)}$, in bits and trits respectively, max information entropy on either system is $1$. 
 
 Unlike information entropy $H$ which is expressed for probabilities in the range $0,1$ where $-\log(p)$ is positive, Boltzmann entropy is expressed with a positive, $\log W$.
+
 $$S=k_B \log W$$
+
 There is no discrepancy between the two as one also sees between **a.** and **b.**. $W$, Warscheinlichkeit means the probability of the macrostate defined as the number of possible microstates in a system, $W \geq 1$. As they increase, so does the thermodynamic entropy.
 
 The third graph is entropy as the limit of information compression in bits. If a system had only two events, it can be compressed using one bit of information, `0` or `1`. As the number of events increases, efficienct compression uses the lower number of bits to compress events with higher probability. The most efficient compression occurs when the probability distribution of the symbols follows $-\log_2$. 
