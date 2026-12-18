@@ -12,9 +12,9 @@ import os
 import argparse
 from pathlib import Path
 
-from . import to_markdown2, to_notebook2
+from . import to_markdown, to_notebook
 
-def make_mathbook2(argv=None):
+def make_mathbook(argv=None):
     """`make_mathbook` mirroring every cell output: stdout, stderr, display data, tracebacks."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -39,14 +39,14 @@ def make_mathbook2(argv=None):
     for i, doc in enumerate(args.docs):
         suffix = Path(doc).suffix.lower()
         try:
-            if Path(doc).stem.endswith(to_notebook2.VALIDATE):
+            if Path(doc).stem.endswith(to_notebook.VALIDATE):
                 print(f"{doc}: validation output, skipped")
-            elif suffix == ".ipynb" and Path(doc).stem.endswith(to_notebook2.PARTIAL):
+            elif suffix == ".ipynb" and Path(doc).stem.endswith(to_notebook.PARTIAL):
                 print(f"{doc}: failed-run notebook, skipped")
             elif suffix == ".md":
-                failed += _to_notebook2(doc, args)
+                failed += _to_notebook(doc, args)
             elif suffix == ".ipynb":
-                failed += _to_markdown2(doc, args)
+                failed += _to_markdown(doc, args)
             else:
                 print(f"{doc}: expected .md or .ipynb", file=sys.stderr)
                 failed += 1
@@ -58,10 +58,10 @@ def make_mathbook2(argv=None):
     return 1 if failed else 0
 
 
-def _to_notebook2(doc, args):
+def _to_notebook(doc, args):
     """.md -> .ipynb. Returns 1 on failure, else 0."""
     try:
-        out, n_code, n_fig, err = to_notebook2.render(
+        out, n_code, n_fig, err = to_notebook.render(
             doc, args.out, images=args.images, run=not args.no_run, mirror=not args.no_mirror,
             compress_fmt=args.compress_fmt, quality=args.quality, reuse=args.reuse,
             clip_long=args.clip_long, fold_long=args.fold_long, validate=args.validate,
@@ -79,16 +79,16 @@ def _to_notebook2(doc, args):
     print(f"{doc} -> {out}  ({n_code} code cells, {n_fig} figures, {state})", flush=True)
     if err and not args.reuse:
         print(f"  {err}", file=sys.stderr)
-        if err.startswith(to_notebook2.INTERRUPTED):
+        if err.startswith(to_notebook.INTERRUPTED):
             raise KeyboardInterrupt
         return 1
     return 0
 
 
-def _to_markdown2(doc, args):
+def _to_markdown(doc, args):
     """.ipynb -> .md. Returns 1 on failure, else 0."""
     try:
-        out, n_code, n_fig, err = to_markdown2.render_markdown(
+        out, n_code, n_fig, err = to_markdown.render_markdown(
             doc, args.out, images=args.images, mirror=not args.no_mirror,
             compress_fmt=args.compress_fmt, quality=args.quality, force=args.force,
             clip_long=args.clip_long, fold_long=args.fold_long, validate=args.validate)
@@ -99,7 +99,7 @@ def _to_markdown2(doc, args):
     print(f"{doc} -> {out}  ({n_code} code cells, {n_fig} figures, {state})", flush=True)
     if err:
         print(f"  {err}", file=sys.stderr)
-        if err.startswith(to_notebook2.INTERRUPTED):
+        if err.startswith(to_notebook.INTERRUPTED):
             raise KeyboardInterrupt
         return 1
     return 0

@@ -1,9 +1,9 @@
 """xvdp
 
-.ipynb notebook to .md with fenced python code. Inverse of `to_notebook2`.
+.ipynb notebook to .md with fenced python code. Inverse of `to_notebook`.
 
 Code cells become ```python fences. Markdown and raw cells pass verbatim. Cell outputs enter
-the document as the output blocks `to_notebook2` writes, so ``.md -> .ipynb`` strips them on read.
+the document as the output blocks `to_notebook` writes, so ``.md -> .ipynb`` strips them on read.
 Image outputs land in ``<images>/<stem>/NNN_<name>.<ext>``.
 
 Validation re-executes the notebook into a parallel `<stem>.validate` .ipynb, .md and image dir,
@@ -23,7 +23,7 @@ import json
 import os
 from pathlib import Path
 
-from .to_notebook2 import (FENCE, VALIDATE, add_folds, cell_source, execute, exists_note,
+from .to_notebook import (FENCE, VALIDATE, add_folds, cell_source, execute, exists_note,
                            image_dir, insert_outputs, remove_validation, write_outputs)
 
 

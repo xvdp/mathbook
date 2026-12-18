@@ -1,3 +1,18 @@
+## mathbook example
+Runing
+
+`jupyter mathbook Entropy.md` 
+
+will create `Entropy.ipynb` and `Entropy/001_figure.png`
+After changing either .`md` or `.ipynb` and running
+
+`jupyter mathbook Entropy.md --force`
+
+or the same command on`.ipynb`, will rebuild both. 
+
+Note: the code fence first line `# figure:` will fold the drawing code. Changing the fence to `# figure: entropy` would save the plot as `001_entropy.png`
+
+
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -12,30 +27,33 @@ def slog(x, base=np.e):
     return np.where(x>0, np.log(x)/np.log(base), 0)
 ```
 # Entropy
-
-$$H = -\sum p \log(p)$$
-
+### Information :: Thermodynamic
 Entropy of 2 and 3 events, and entropy as compression.
+$$H = -\sum p \log(p).$$
 
-The information entropy graph is usually shown using $\log_2$, in bits. 
-Max entropy between states occurs when every state has equal probablity, $1/2$ for a system of two elements, $1/3$ on a system of three and so on.
 
-On the figures **a., b**., I chose instead the natural base $k = \frac{1}{\ln e} = 1$. The shared axis verifies that if $k=\frac{1}{\ln(2)}$ and $k=\frac{1}{\ln(3)}$, in bits and trits respectively, max information entropy on either system is $1$. 
 
-Unlike information entropy $H$ which is expressed for probabilities in the range $0,1$ where $-\log(p)$ is positive, Boltzmann entropy is expressed with a positive, $\log W$.
+Information entropy $H$ is usually graphed using $\log_2$, in bits. 
+Max entropy occurs when every state has equal probablity, $1/2$ for a system of two elements, $1/3$ on a system of three and so on.
 
-$$S=k_B \log W$$
+In the figures **a.** and **b**. I chose instead the natural base and a scale $k$ which by default i set to $k = \frac{1}{\ln e} = 1$. The shared axis verifies that if $k=\frac{1}{\ln(2)}$ and $k=\frac{1}{\ln(3)}$, in bits and trits respectively, max information entropy on either system is $1$. 
 
-There is no discrepancy between the two as one also sees between **a.** and **b.**. $W$, Warscheinlichkeit means the probability of the macrostate defined as the number of possible microstates in a system, $W \geq 1$. As they increase, so does the thermodynamic entropy.
+Information entropy $H$ is expressed for individual $p$ probabilities summing to $1$, each in the range $(0,1)$ where the regime of the log is negative, hence $-\log(p) > 0$. Boltzmann thermodynamic entropy $S$ is expressed with a positive, $\log W$.
 
-The third graph is entropy as the limit of information compression in bits. If a system had only two events, it can be compressed using one bit of information, `0` or `1`. As the number of events increases, efficienct compression uses the lower number of bits to compress events with higher probability. The most efficient compression occurs when the probability distribution of the symbols follows $-\log_2$. 
+$$S=k_B \log W.$$
+
+There is no discrepancy, only a difference of what is meant by degree of choice reflected in the definition of probability. $W$, Warscheinlichkeit, is used to mean the probability of a macrostate defined by the number of possible microstates in a system, $W \geq 1$ where the regime of the log is positive. The total entropy of a system increases with the number of microstates. The paired graphs with 2 and 3 events reflect both interpretations.
+
+### Entropy as compression
+The third graph **c.** , shows the interpretation of $H$ as the limit of information compression in bits. A system with 2 possible events can be compressed using one bit of information, `0` or `1`. As the number of events increases, to compress efficiently the most probable events are represented with the lowest number of bits. The most efficient compression requires that the probabilities follow the $-\log_2$ curve. 
 
 <details class="mathbook-drawing">
-<summary>drawing code, 202 lines</summary>
+<summary>drawing code, 203 lines</summary>
 
 ```python
 # figure: 
 
+# the graphs are pretty, but the code to make them isn't. I drew this to understand the relationships described above.
 x = np.linspace(0.0001,0.9999,1000)
 y = 1-x
 h = - (x*slog(x,2) + y*slog(y,2))

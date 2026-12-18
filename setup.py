@@ -14,12 +14,12 @@ setup(
     packages=packages,
     entry_points={
         'console_scripts': [
-            'jupyter-mathbook=mathbook.__main__:make_mathbook2',
+            'jupyter-mathbook=mathbook.__main__:make_mathbook',
             'jupyter-kernels=mathbook.__main__:jupyter_kernels'
         ]},
     author='xvdp',
     license='MIT',
     install_requires=["nbclient", "ipykernel", "jupyter_client", "nbformat"],
     package_dir={name: name,},
-    version=_set_version(version='0.0.2')
+    version=_set_version(version='0.0.3')
 )
