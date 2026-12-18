@@ -4,7 +4,7 @@
 requires numpy matplotlib scipy sympy torch
 - sympy and torch could be removed but theres various versions of the gamma function here, some use torch some sympy.
 
-A couple years ago I asked myself, could someone with only highschool maths understand Riemann's hypothesis? As I read it I had to look up a few things and I jotted them down informally. When one reads about it in the general literature, the crux is rarely discussed, instead it is mostly treated as a subject of reverence. While deeply understanding primes, series, analysis and complex fields does require formal teaching, most of the intuition is reachable without so much fuss. Here are some of the notes I took, formally there are plenty of holes, but helped me understand the trail of logic.
+A couple years ago I asked myself, could someone with only highschool maths understand Riemann's hypothesis? As I read it I had to look up a few things and I jotted them down informally. When one reads about it in the general literature, the crux is rarely discussed, instead it is mostly treated as a subject of reverence. While deeply understanding primes, series, analysis and complex fields does require formal teaching, most of the intuition is reachable without so much fuss. Here are some of the notes I took; this is not a formal description but helped me understand the trail of logic.
 
 
 ## $\pi(n)$, intuition on prime counting,  Gauss and Legendre
@@ -204,7 +204,7 @@ $$\zeta(s)=\sum_{n=1}^\infty\frac{1}{n^s}= 1 + \frac{1}{2^s} + \frac{1}{3^s}+ \f
 
 so 
 
-$$\left(1-\frac{1}{2}\right)\left(1-\frac{1}{3}\right)\zeta(s)= 1+\frac{1}{5}+\frac{1}{7}+\frac{1}{11}+\frac{1}{13}+...$$
+$$\left(1-\frac{1}{2}\right)\left(1-\frac{1}{3}\right)\zeta(s)= 1+\frac{1}{5^s}+\frac{1}{7^s}+\frac{1}{11^s}+\frac{1}{13^s}+...$$
 
 sieves the first couple of primes, and finally
 
