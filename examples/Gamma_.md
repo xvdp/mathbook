@@ -846,6 +846,7 @@ plt.show()
 <!-- /outputs -->
 
 ## Representing the complex rotations 
+Some representations of rotations and argument boundaries of Gamma in the complex plane.
 <details class="mathbook-drawing">
 <summary>drawing code, 124 lines</summary>
 
@@ -985,10 +986,10 @@ plt.show()
 
 
 # Zeta zeros
-
+Jumping to first 5 nontrival zeros of Zeta. A bit of a nonsequitur since we havent developed the mapping of zeta to the complex plane thru gamma.
 
 <details class="mathbook-drawing">
-<summary>drawing code, 76 lines</summary>
+<summary>drawing code, 83 lines</summary>
 
 ```python
 #figure: zetazeros
@@ -1010,8 +1011,8 @@ z_hardy = np.array([float(mp.siegelz(t)) for t in t_vals])
 zeta_line = np.array([complex(mp.zeta(0.5 + 1j * t)) for t in t_vals])
 
 # 2D critical-strip patch containing rho_1, rho_2, rho_3
-xs = np.linspace(-0.2, 1.2, 42)
-ys = np.linspace(12.0, 27.0, 72)
+xs = np.linspace(-0.5, 1.5, 50)
+ys = np.linspace(12.0, 35, 100)
 X, Y = np.meshgrid(xs, ys, indexing="xy")
 Z_grid = np.empty_like(X, dtype=np.complex128)
 for j, y in enumerate(ys):
@@ -1029,6 +1030,7 @@ fig = plt.figure(figsize=(18, 12.5), constrained_layout=True)
 # Panel 1: Hardy Z(t) sign changes and Gram points
 ax1 = fig.add_subplot(2, 2, 1)
 ax1.plot(t_vals, z_hardy, color="#1971c2", lw=1.6, label="Z(t)")
+ax1.plot(t_vals, np.abs(z_hardy), color="#060504", lw=2, label="|Z(t)|", linestyle=":")
 ax1.axhline(0.0, color="k", lw=0.8)
 ax1.scatter(gammas, [0.0] * len(gammas), c="#e03131", zorder=5, label="Zeros γ₁..γ₅")
 for g in gram_pts:
@@ -1049,22 +1051,28 @@ ax2.legend(fontsize=8)
 ax2.grid(alpha=0.3)
 
 # Panel 3: Polya streamlines conj(zeta) over ln|zeta|
+n = 5
 ax3 = fig.add_subplot(2, 2, 3)
 cf = ax3.contourf(X, Y, np.log(np.clip(mag, 1e-4, 20.0)), levels=30, cmap="viridis")
 ax3.streamplot(xs, ys, Ux, Vy, color="white", density=1.35, linewidth=0.7, arrowsize=0.8)
 ax3.axvline(0.5, color="#ffec99", ls="--", lw=1.0, alpha=0.8)
-ax3.scatter([z.real for z in zeros[:3]], [z.imag for z in zeros[:3]],
-            c="#ff6b6b", edgecolor="k", s=65, zorder=5, label="ρ₁, ρ₂, ρ₃ (saddles)")
+ax3.scatter([z.real for z in zeros[:n]], [z.imag for z in zeros[:n]],
+            c="#ff6b6b", edgecolor="k", s=65, zorder=5, label="saddles")
 fig.colorbar(cf, ax=ax3, label="ln|ζ(s)|")
-ax3.set(xlabel="Re(s)", ylabel="Im(s)", title="3. Pólya field conj(ζ): saddles (index −1) at zeros")
+ax3.set(xlabel="Re(s)", ylabel="Im(s)", title="3. Pólya field conj(ζ): saddles (index -1) at zeros",
+        yticks=[round(z.imag,2) for z in zeros[:n]])
 ax3.legend(fontsize=8, loc="upper left")
 
 # Panel 4: 3D surface |zeta(s)| showing zero cones on Re(s) = 1/2
 ax4 = fig.add_subplot(2, 2, 4, projection="3d")
-ax4.plot_surface(X, Y, np.clip(mag, 0.0, 4.0), cmap="viridis", alpha=0.88, linewidth=0, antialiased=True)
-ax4.scatter([z.real for z in zeros[:3]], [z.imag for z in zeros[:3]], [0.0, 0.0, 0.0],
-            c="#e03131", s=45, zorder=10)
-ax4.set(xlabel="Re(s)", ylabel="Im(s)", zlabel="|ζ(s)|", title="4. 3D |ζ(s)| dipping to 0 cones")
+
+ax4.plot_surface(X, Y, np.clip(mag, 0.0, 4.0), cmap="viridis", alpha=0.5, linewidth=0, antialiased=True)
+ax4.plot((np.ones_like(t_vals)*.5)[190:], t_vals[190:], np.abs(z_hardy)[190:],  color="#060504", lw=2, label="|Z(t)|", linestyle=":")
+ax4.scatter([z.real for z in zeros[:n]], [z.imag for z in zeros[:n]], n*[0.0], c="#ff6b6b", edgecolor="k", s=45, zorder=10)
+ax4.set(xlabel="Re(s)", ylabel="Im(s)", zlabel="|ζ(s)|", zlim=(0.,4.5), yticks=[round(z.imag,2) for z in zeros[:n]],
+        xticks=[-0.5, 0.0, 0.5, 1.0, 1.5], title="4. 3D |ζ(s)| dipping to 0 cones")
+ax4.view_init(60, -20)
+ax4.legend(fontsize=8, loc="upper right")
 
 plt.show()
 ```
