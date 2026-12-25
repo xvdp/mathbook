@@ -1,10 +1,18 @@
 # Gamma function Γ
 #### Informal intuitions and some graphs i jotted down when reading on the gamma function
+Although containing some notation, this is far from a formal treatment. There is also mixing of notation and typos. But the point of this is to try to understand the intuitions.
 
+```
 requires numpy matplotlib scipy sympy torch
-- sympy and torch could be removed but theres various versions of the gamma function here, some use torch some sympy.
+    sympy and torch could be removed but theres various versions of the gamma function here, some use torch some sympy.
+```
 
-A couple years ago I asked myself, could someone with only highschool maths understand Riemann's hypothesis? As I read it I had to look up a few things and I jotted them down informally. When one reads about it in the general literature, the crux is rarely discussed, instead it is mostly treated as a subject of reverence. While deeply understanding primes, series, analysis and complex fields does require formal teaching, most of the intuition is reachable without so much fuss. Here are some of the notes I took; this is not a formal description but helped me understand the trail of logic.
+A couple years ago I asked myself, could someone with only highschool maths understand Riemann's hypothesis?
+After reading it i realized that the answer is both yes and no. No, someone formally trained would argue, because to understand Riemann's hypothesis one needs a formal understanding of complex analysis, as well as having understood the questions of number theory. Yes, I argue, as complex analysis can also be intutively grasped. The mathematician would counter that a vague understanding is insuficient to properly use it. On that I disagree, we live in a world so seeped in waves, from quantum description of the world to wireless communications that we already have some grasp. Without waves we are nothing and we deserve to understand those. But this is not a mathbook about $i$, the "imaginary" axis of the complex plane, which could be better termed the rotational numbers. They arise very simply from the laws of multiplying binomials learned in basic algbra and it is a disservice that they are never properly explained before university. An eminent explanation can be found in Feynmann's lecture on algebra 22 or 23 depending on where one takes the number from,
+https://www.feynmanlectures.caltech.edu/I_22.html and  https://www.feynmanlectures.caltech.edu/flptapes.html Lecture 23, which starting from $a + 1$ he intuitively shows  $x + i y = re^{i\theta}$. Probably most would require a flashier youtube video, but the gist of that lecture suffices to grasp why Complex numbers ... slay. An expression which I take from Iggy Pop.
+
+
+As I read Riemann, I had to look up a few things and I jotted them down informally. When one reads about it in the general literature, the crux is rarely discussed, instead it is mostly treated as a subject of reverence. While deeply understanding primes, series, analysis and complex fields does require formal teaching, most of the intuition is reachable without so much fuss. Here are some of the notes I took; this is not a formal description but helped me understand the trail of logic.
 
 
 ## $\pi(n)$, intuition on prime counting,  Gauss and Legendre
@@ -226,8 +234,7 @@ then subsequently correcting it towards an estimate of and then then the logarit
 Euler starts by seeking to extend the factorial function $n!= n\cdot (n-1)\cdot(n-2)\cdot...\cdot 2\cdot 1$ to the real numbers. Later Riemann piggybacks Euler's product of gamma, allowing its continuation into the complex plane, gamma becomes the mother of all mermorophic functions. From Greek, partially forming, meromorphic functions are continuously differentiable in the complex space except for some specific points where they result in a division over zero. 
 
 The contitinuous product was described by Euler in 1729 in
-['On Transcendental Progressions That Is, Those Whose General Terms Cannot Be Given Algebraically'](http://eulerarchive.maa.org/docs/translations/E019en.pdf), a paper is worth looking at for its infectious enthusiasm, playfullness. The function is defined as *transcendental* as he realized that it could not be described by exponenials alone but it required integration. 
-
+['On Transcendental Progressions That Is, Those Whose General Terms Cannot Be Given Algebraically'](http://eulerarchive.maa.org/docs/translations/E019en.pdf), a paper is worth looking at for its infectious enthusiasm, playfullness. Euler calls this function *transcendental* as he realizes that it cannot be described by exponenials alone but it requires integration. The more compact summation notation $\sum$ didn't yet exist, as I was reading his paper I wondered if the mental agility required for manual calculations combined with the expanded series notation could be the basis for intuitions.
 
 Starting from
 $$n! =n\cdot (n-1)\cdot(n-2)\cdot... \cdot2\cdot1,\qquad 1,2,6,24,120,...$$
@@ -248,14 +255,14 @@ Setting the $n=\frac{1}{2}$
 
 $$\Gamma(1/2) = \frac{1}{2}! =\sqrt{{\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}}\cdot...}$$
 
-Euler realized she similarity with Wallis's result of the integration of the quarter circle
+Euler realized the similarity with Wallis's result of the integration of the quarter circle
 
 $$\frac{\pi}{4} =\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}\cdot...$$
 
 
 
 ### Wallis integration
-Wallis' was older conteporary of Newton, extended Cavelieri's integration methods in Arithmetica Infinitorum, 1656. https://mathworld.wolfram.com/WallisFormula.html, coined terms *interpolation* as well as the use of $\infty$. 
+An older conteporary of Newton, Wallis extended Cavelieri's integration methods in Arithmetica Infinitorum, 1656. https://mathworld.wolfram.com/WallisFormula.html, coined terms *interpolation* as well as the use of $\infty$. 
 
 
 In studying cuves of form $y=( 1-x^2)^n, n \in \mathbb{Z}$ extending Cavalieri quadrature which had established that for whole number exponents
@@ -291,7 +298,7 @@ Wallis built a table of reciprocals to integrals $W(p,q) = \frac{1}{I(p,q)}$ con
 |3/2 | 1/3 □ | 1 | 4/3 □ | 5/2 | 8/3 □ | 35/8|
 | 2 | 3/8 | 1 | 15/8 | 3 | 35/8 | 6|
 
-In this table  $W(\frac{1}{2},\frac{1}{2}) = □$. Glossing over the steps, the interpolation resulted in
+In this table  $W(\frac{1}{2},\frac{1}{2}) = □$. Glossing over the steps here (If one seeks to understand the intuitions that led to the value of ), the interpolation resulted in
 
 $$I(\frac{1}{2},\frac{1}{2}) = \frac{1}{□}=\int_0^1(1-x^2)^{1/2}dx =\frac{2}{3} \cdot \frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdot\frac{8}{7}\cdot\frac{8}{9}\cdot...= \frac{\pi}{4}$$
 
@@ -329,7 +336,11 @@ plt.show()
 <!-- /outputs -->
 
 ## Back to Gamma function
-Using Wallis as the clue, Euler looks families of integrals that meet the required criteria. Reasoning is clear, and as a non mathematician I can simply stare in awe imagining how he would have navigated that world. Some graphs and some curiosities about Gamma below.
+Using Wallis as the clue, Euler looked at families of integrals that meet the required criteria. Following his reasoning is possible with basic understanding of integrals, algebraic manipulations and series. While worthwile and fun thats not what im doing here. This instead looks at some oddities of the function. First Real Gamma.
+
+
+$$ \Gamma(s) = \int_0^\infty x^{s-1}e^{-x} dx,\quad \text{Converges in }s \in \mathbb{R} >0, \quad\text{is undefined for } s \in \mathbb{Z} \leq 0$$
+
 
 ```python
 # requires sympy and torch only for verification, the
@@ -340,27 +351,32 @@ from functools import partial
 import torch
 import sympy as sp
 
-G = lambda t,s: t**(s-1)*np.e**(-t) # (t-1)!
-Gn = lambda x,s,n: x**(s-1)*np.e**(-x*n)
+G = lambda x,s: x**(s-1)*np.e**(-x) # (t-1)!
+Gn = lambda x,s,n: t**(s-1)*np.e**(-x*n)
 
 def gamma_sym(s=2):
     t = sp.symbols('t')
     f = t**(s-1) * sp.exp(-t)
     return sp.integrate(f, (t, 0, sp.oo))
-
-G = lambda t,s: t**(s-1)*np.e**(-t) # (t-1)!
-Gn = lambda x,s,n: x**(s-1)*np.e**(-x*n)
-_nG = lambda x,s,n: x**(s-1)*np.e**(-x) /n**s
 ```
+
+With some minor manipulation $\Gamma$ can be expressed as an integral of the logarithm.
+
+let $x =- \ln t, \quad\text{ then } t=e^{-x},$ and $ dt = -e^{-x} dx$.
+When $x=\infty,\space e^{-\infty} = 0, \quad x=0,\space e^{0} = 1$.
+
+
+$$\Gamma(s) =  \int_0^\infty x^{s-1} e^{-x} dx =\int_\infty^0 x^{s-1} e^{-x} (-dx)=  \int_0^1(-\ln t)^{s-1} dt $$
+
 
 
 <details class="mathbook-drawing">
-<summary>drawing code, 81 lines</summary>
+<summary>drawing code, 83 lines</summary>
 
 ```python
 #figure: Gamma Integrals
 plt.figure(figsize=(11,4))
-plt.subplot(121)
+plt.subplot(122)
 
 x = np.linspace(0,1,500)[1:]
 
@@ -394,7 +410,7 @@ plt.ylim(-0.25, 7.25)
 plt.xticks([0, 1/np.e, 1], [0, "1/e", 1] )
 
 
-plt.subplot(122)
+plt.subplot(121)
 
 t = np.linspace(0, 10,500)
 plt.text(1, 6.35, "$ \Gamma(s) = \int_0^\infty x^{s-1}e^{-x} dx$", fontsize=12)
@@ -431,13 +447,15 @@ plt.xticks(range(0,11))
 plt.ylim(-0.1, 7.1)
 plt.axis('equal')
 plt.tight_layout()
-plt.savefig(
-    'gamma.pdf',
-    format='pdf',
-    dpi=300,
-    bbox_inches='tight',
-    transparent=True
-)
+
+# unnecessary saving pdf, when using mathbook, figures get saved automtically.
+# plt.savefig( 
+#     'gamma.pdf',
+#     format='pdf',
+#     dpi=300,
+#     bbox_inches='tight',
+#     transparent=True
+# )
 plt.show()
 ```
 
@@ -452,8 +470,8 @@ plt.show()
   plt.plot(x, (-np.log(x))**(-1/2), color="black", linewidth=0.7)
 <cell>:9: RuntimeWarning: divide by zero encountered in power
   plt.fill_between(x, (-np.log(x))**(-1/2), color='gray', alpha=0.3, label="$\Gamma(1/2) = \int_0^1(-\ln t)^{-1/2} dt = \sqrt{\pi}$")
-<cell>:17: RuntimeWarning: divide by zero encountered in power
-  G = lambda t,s: t**(s-1)*np.e**(-t) # (t-1)!
+<cell>:9: RuntimeWarning: divide by zero encountered in power
+  G = lambda x,s: x**(s-1)*np.e**(-x) # (t-1)!
 ```
 
 </details>
@@ -462,28 +480,18 @@ plt.show()
 
 <!-- /outputs -->
 
+Integrating the function one sees easilty that the recursive property of the factorial holds: $n! = n \cdot(n-1)!$
 
 
- if two holomorphic functions agree on any open set (or even just on a sequence converging to a point in their common domain), then they must be identical wherever they're both defined.
 
-Holomorphic Functions are complex functions that are differentiable at every point in their domain.
-* are infinitely differentiable,
-* can be represented by convergent power series around any point in their domain
-* satisfy the Cauchy-Riemann equation
+Set $u = e^{-x}$ and $dv = x^{s-1}\,dx$ ($v = x^s/s$, $s \ne 0$), then
 
-Meromorphic Functions are functions that are holomorphic everywhere in their domain except at isolated points called poles
-
-
-$$ \Gamma(s) = \int_0^\infty x^{s-1}e^{-x} dx,\quad \text{Converges in }Re(s) >0,$$
-
-$$\Gamma(s) =  \int_0^\infty t^{s-1}e^{-t} dt =  [- t^{s-1}e^{-t}]_0^\infty + (s-1)\int_0^\infty t^{s-2}e^{-t} d$$
-
-$$\Gamma(s)= 0 + (s-1)\int_0^\infty t^{s-2}e^{-t} dt $$
+$$\Gamma(s) = \int_0^\infty x^{s-1}e^{-x}\,dx = \left[\frac{x^s}{s}e^{-x}\right]_0^\infty + \frac{1}{s}\int_0^\infty x^s e^{-x}\,dx = \frac{\Gamma(s+1)}{s}$$
 
 $$\Gamma(s)= (s-1)\Gamma(s-1) =  \frac {\Gamma(s+1)} {s} .$$
 
 
-$$\Gamma(1/2) = \int_0^{\infty} t^{-1/2} e^{-t} dt  = 2\int_0^{\infty} e^{-x^2} dx = \int_{-\infty}^\infty e^{-x^2} dx = \sqrt{\pi}
+$$\Gamma(1/2) = \int_0^{\infty} x^{-1/2} e^{-x} dx  = 2\int_0^{\infty} e^{-x^2} dx = \int_{-\infty}^\infty e^{-x^2} dx = \sqrt{\pi}
 $$
 
 $\Gamma$ mirror
@@ -506,7 +514,7 @@ $$\text{let } u = nx, \text{ then } \frac{du}{dx} = n , \text{ and } dx = \frac{
 $$ \int_0^\infty x^{s-1}e^{-nx} dx = \int_0^\infty \left(\frac{u}{n}\right)^{s-1}e^{-u} \left(\frac{du}{n}\right) $$
 $$= \frac{1}{n^s} \int_0^\infty u^{s-1}e^{-u} du,$$
 $n$ has to be extracted $s$ times, hence:
-$$  \frac{ \Gamma(s)}{n^s} = \frac{1}{n^s}\int_0^\infty t^{s-1}e^{-t} dt,$$
+$$  \frac{ \Gamma(s)}{n^s} = \frac{1}{n^s}\int_0^\infty u^{s-1}e^{-u} du,$$
 
 ### Analytic continuation of Gamma
 
@@ -517,13 +525,6 @@ $$\Gamma(s) = \frac {\frac{\frac{\Gamma(s+3)}{s+2}}{s+1}} {s} = \frac{\Gamma(s+3
 
 $$\Gamma(s) = \frac{\Gamma(s+\lceil 1 - s \rceil)}{\prod_{n=0}^{\lceil 0 - s \rceil}(s + n)} $$
 
-$$\Gamma(s) = \int_0^\infty x^{s-1}e^{-x} dx \equiv \int_0^1(-\ln t)^{s-1} dt $$
-
-let $u =- \ln t \rightarrow t=e^{-u}, \qquad u=\infty: e^{-\infty} = 0, \quad u=0: e^{0} = 1$
-
-$dt = -e^{-u} du$
-
-$$\int_0^1(-\ln t)^{s-1} dt = \int_\infty^0 u^{s-1} e^{-u} (-du)= \int_0^\infty u^{s-1} e^{-u} du$$
 
 
 
@@ -543,10 +544,20 @@ def gamma_cont_to(s_12, G_12, s=-6):
     s_ = (s12_ - steps).flip(1,0)
     out_s = torch.arange(steps-1, -1, -1)[:, None] + s_
     _g_scale = torch.cumprod(out_s , dim=0)
-    out_gamma = torch.cat((torch.flip((g12_/_g_scale).reshape(-1), [0]), G_12))
+    out_gamma = torch
+
+
+# Gamma Continuation.cat((torch.flip((g12_/_g_scale).reshape(-1), [0]), G_12))
     out_s = torch.cat((torch.flip(out_s.reshape(-1), [0]), s12))
     return out_s, out_gamma
 
+def make_range(start=1, exclude_start=0, end=2, exclude_end=0, steps=10):
+    """ linspace [start, end], or (start, end)
+    """
+    _include = exclude_start + exclude_end
+    lip = 0 if not _include else 1/(_include*steps)
+    return torch.linspace(start+lip*exclude_start, end-lip*exclude_end, steps)
+    
 # gamma in torch
 def Gamma1_2(gstart=1, gend=2, steps=100, lim=1000, slicemul=1000, exclude_start=1, exclude_end=1):
     """lim = torch.inf, -? 10_000
@@ -560,80 +571,17 @@ def Gamma1_2(gstart=1, gend=2, steps=100, lim=1000, slicemul=1000, exclude_start
 ```
 ## $\Gamma(s)$ in numerically in torch, thru continuation
 Although unnecessary to do it in different ways, i was just looking at the function, some of these are straight up integration, others continuation, or mirroring.
-<details class="mathbook-drawing">
-<summary>drawing code, 52 lines</summary>
-
-```python
-#figure: gamma_factorial
-
-
-def exclusive_range(start=1, end=2, steps=10):
-    lip = 1/(2*steps)
-    return torch.linspace(start + lip ,end-lip, steps)
-
-def make_range(start=1, exclude_start=0, end=2, exclude_end=0, steps=10):
-    """ linspace [start, end], or (start, end)
-    """
-    _include = exclude_start + exclude_end
-    lip = 0 if not _include else 1/(_include*steps)
-    return torch.linspace(start+lip*exclude_start, end-lip*exclude_end, steps)
-
-s_max = 2
-s_min = 1
-s12, G_12 = Gamma1_2(gstart=s_min, gend=s_max, steps=101, lim=1000, slicemul=1000, exclude_start=0, exclude_end=0)
-S,G = gamma_cont_to(s12, G_12, s=-10)
-
-# $$\Gamma(s) = \frac {\Gamma(s+1)} {s}$$
-plt.figure(figsize=(15,5))
-plt.subplot(121)
-plt.plot(s12, G_12, color="black", linestyle="--", label="$ \Gamma(s) = \int_0^\infty t^{s-1}e^{-t} dt,$")
-# plt.plot(S,G, label="$\Gamma(s) = \\frac{\Gamma(s+\\lceil 1 - s \\rceil)}{\prod_{n=0}^{\\lceil 0 - s \\rceil}(s + n)}$")
-
-_st = s12.clone()[1:-1]
-_gt = G_12.clone()[1:-1]
-
-for i in range(1,10):
-    _st -= 1
-    _gt /=_st
-    _lab = {"label":"$\Gamma(s) = \\frac {\Gamma(s+1)} {s}$"} if i==1 else{}
-    plt.plot(_st, _gt, **_lab)
-plt.grid()
-plt.legend()
-plt.ylim(-23, 23)
-
-plt.subplot(122)
-plt.plot(s12, G_12, color="black", linestyle="--", label="$ \Gamma(s) = \int_0^\infty t^{s-1}e^{-t} dt,$")
-plt.plot(S,G, label="$\Gamma(s) = \\frac{\Gamma(s+\\lceil 1 - s \\rceil)}{\prod_{n=0}^{\\lceil 0 - s \\rceil}(s + n)}$")
-
-_st = s12.clone()
-_gt = G_12.clone()
-for i in range(1,5):
-    _gt *=_st
-    _st += 1
-    _lab = {"label":"$\Gamma(s) = \\frac {\Gamma(s+1)} {s}$"} if i==1 else{}
-    plt.plot(_st, _gt, **_lab)
-plt.legend()
-plt.grid()
-plt.ylim(-25, 125)
-plt.show()
-```
-
-</details>
-
-<!-- outputs 6 -->
-![004 gamma factorial](Gamma_/004_gamma_factorial.png)
-
-<!-- /outputs -->
-
 
 
 <details class="mathbook-drawing">
-<summary>drawing code, 145 lines</summary>
+<summary>drawing code, 147 lines</summary>
 
 ```python
 # figure: gamma_closeup
 from matplotlib import gridspec
 
+s_max = 2
+s_min = 1
 # Create figure and define grid layout
 fig = plt.figure(figsize=(10, 5))
 gs = gridspec.GridSpec(2, 2, width_ratios=[6.5, 4.5], height_ratios=[1.2, 0.8])
@@ -768,19 +716,362 @@ plt.tight_layout()
 figformat = "png" # "pdf"
 transparent = figformat=="pdf"
 
-plt.savefig(
-    f'Gamma_s.{figformat}',
-    format=figformat,
-    dpi=300,
-    bbox_inches='tight',
-    transparent=transparent
-)
+# plt.savefig(
+#     f'Gamma_s.{figformat}',
+#     format=figformat,
+#     dpi=300,
+#     bbox_inches='tight',
+#     transparent=transparent
+# )
 plt.show()
 ``` 
 
 </details>
 
-<!-- outputs 7 -->
-![005 gamma closeup](Gamma_/005_gamma_closeup.png)
+<!-- outputs 6 -->
+![004 gamma closeup](Gamma_/004_gamma_closeup.png)
+
+<!-- /outputs -->
+
+# Gamma in the Complex plane
+
+The plots above only cover the $\mathbb{R}$. Typically extending to the complex plane is done with prebuilt functions, e.g. scipy. 
+Also to check the values scipy gamma returns the same plot when run on the real range.
+
+
+
+ if two holomorphic functions agree on any open set (or even just on a sequence converging to a point in their common domain), then they must be identical wherever they're both defined.
+
+Holomorphic Functions are complex functions that are differentiable at every point in their domain.
+* are infinitely differentiable,
+* can be represented by convergent power series around any point in their domain
+* satisfy the Cauchy-Riemann equation
+
+Meromorphic Functions are functions that are holomorphic everywhere in their domain except at isolated points called poles
+
+
+
+```python
+from scipy.special import gamma
+x = np.linspace(-5,6,11001)
+g = gamma(x)
+```
+
+<details class="mathbook-drawing">
+<summary>drawing code, 73 lines</summary>
+
+```python
+# figure: complex_glt
+from matplotlib.colors import hsv_to_rgb
+from matplotlib import colormaps
+
+
+# Domain grid: s = sigma + i*y in [-4, 4] x [-3, 3]
+re = np.linspace(-4.0, 4.0, 240)
+im = np.linspace(-3.0, 3.0, 240)
+X, Y = np.meshgrid(re, im)
+Z = X + 1j * Y
+
+# Evaluate meromorphic continuation; poles return NaN in SciPy >= 1.15
+G = gamma(Z)
+mag = np.clip(np.abs(G), 0.0, 6.0)
+phase = (np.angle(G) + np.pi) / (2 * np.pi)  # Map (-pi, pi] to [0, 1)
+
+# Domain color mapping: hue = phase, saturation = 0.85, value = 1.0
+rgb = hsv_to_rgb(np.stack([phase, np.full_like(phase, 0.85), np.ones_like(phase)], axis=-1))
+rgb[np.isnan(G)] = 1.0
+
+fig = plt.figure(figsize=(16, 8))
+ax2g = fig.add_subplot(2, 2, 1)
+ax2g.plot(x,gamma(x), label="Γ(s).Re", color="black")
+ax2g.plot(x,np.abs(gamma(x)), linestyle=":", label="|Γ(s)|", color="red", alpha=0.65, linewidth=3)
+ax2g.set(yticks=[1,24,120], xticks=list(range(-5,7)), ylim=(-18.5, 125))
+ax2g.legend()
+ax2g.grid(True)
+
+# 3D surface: height = capped |Gamma(s)|, color = arg(Gamma(s))
+ax3d = fig.add_subplot(1, 2, 2, projection="3d")
+ax3d.plot_surface(X, Y, mag, facecolors=rgb, rstride=2, cstride=2, linewidth=0, antialiased=True)
+ax3d.set(xlabel="Re(s)", ylabel="Im(s)", zlabel="|Γ(s)| <= 6", zlim=(0, 6), title=f"|Γ(s)|, color =arg Γ(s)")
+plt.tight_layout()
+plt.show()
+
+
+
+# 2D section along imaginary axis s = sigma + i*y (sigma = 0.0)
+fig = plt.figure(figsize=(16, 5))
+y_slice = np.linspace(-4.0, 4.0, 200)
+ax2d = fig.add_subplot(1, 3, 1)
+ax2dR = fig.add_subplot(1,3,2)
+ax2dI = fig.add_subplot(1,3,3)
+color=["black", "red", "green"]
+sigmas = np.linspace(2, -1, 13)# [-.5, 0.0, 0.5]
+stepper = lambda i, v=1, num=len(sigmas)-1, m=0.5: v - i*(v-m)/num
+amin = 0.8
+for i, sigma in enumerate(sigmas):
+    g_slice = gamma(sigma + 1j * y_slice)
+    # phase = (np.angle(g_slice) + np.pi) / (2 * np.pi)
+    color =  colormaps['gray']((len(sigmas)-1 -i)/(len(sigmas)-1))
+    ax2d.plot(y_slice, np.abs(g_slice), label=f"x={np.round(sigma,2)}", color = color, linewidth=stepper(i, v=4, m=0.5), alpha=stepper(i, v=1, m=amin), linestyle="-")
+    ax2d.set(xlabel="y = Im(s)", ylabel="Γ(iy)", ylim=(-3.0, 3.0), title=f"|Γ(iy)|, s = {sigmas.min(), sigmas.max()}+i")
+    ax2d.grid(True)
+    ax2d.legend(loc=1)
+
+
+for i, sigma in enumerate(sigmas):
+    g_slice = gamma(sigma + 1j * y_slice)
+    ax2dR.plot(y_slice, g_slice.real, label=f"x={np.round(sigma,2)}", color= colormaps['plasma'](i/(len(sigmas)-1)),  linewidth=stepper(i, v=4, m=0.5), alpha=stepper(i, v=1, m=amin), linestyle="-")
+    ax2dR.set(xlabel="y = Im(s)", ylabel="Γ(iy)", ylim=(-3.0, 3.0), title=f"Γ(iy).Re s= {sigmas.min(), sigmas.max()}+i")
+    ax2dR.grid(True)
+    ax2dR.legend(loc=1)
+
+sigmas = np.linspace(0, -1, 11)# [-.5, 0.0, 0.5]
+for i, sigma in enumerate(sigmas):
+    g_slice = gamma(sigma + 1j * y_slice)
+    ax2dI.plot(y_slice, g_slice.imag, label=f"x={np.round(sigma,1)}", color= colormaps['viridis'](i/(len(sigmas)-1)),  linewidth=stepper(i, v=4, m=0.5), alpha=stepper(i, v=1, m=amin), linestyle="-")
+    ax2dI.set(xlabel="y = Im(s)", ylabel="Γ(iy)", ylim=(-3.0, 3.0), title=f"Γ(iy).Im,  s = {sigmas.min(), sigmas.max()}+i")
+    ax2dI.grid(True)
+    ax2dI.legend(loc=1)
+plt.tight_layout()
+plt.show()
+```
+
+</details>
+
+<!-- outputs 8 -->
+![005 complex glt](Gamma_/005_complex_glt.png)
+
+![006 complex glt](Gamma_/006_complex_glt.png)
+
+<!-- /outputs -->
+
+## Representing the complex rotations 
+<details class="mathbook-drawing">
+<summary>drawing code, 124 lines</summary>
+
+```python
+# figure: gamma_quiver
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.colors import Normalize, TwoSlopeNorm
+from matplotlib.lines import Line2D
+from scipy.special import gamma, digamma
+
+# Fine grid for smooth contours and streamlines; avoid exact integers
+xf = np.linspace(-3.8, 3.8, 320)
+yf = np.linspace(-2.8, 2.8, 240)
+Xf, Yf = np.meshgrid(xf, yf, indexing="xy")
+Zf = Xf + 1j * Yf
+Gf = gamma(Zf)      # SciPy >= 1.15 returns NaN at non-positive integer poles
+Pf = digamma(Zf)    # psi(z) = Gamma'(z) / Gamma(z)
+
+mag_f = np.abs(Gf)
+fin_f = np.isfinite(Gf) & (mag_f > 0)
+safe_mf = np.where(fin_f, mag_f, 1.0)
+lm_f = np.where(fin_f, np.log(safe_mf), np.nan)
+Uf_hat = np.where(fin_f, Gf.real / safe_mf, 0.0)
+Vf_hat = np.where(fin_f, Gf.imag / safe_mf, 0.0)
+
+# Coarse quiver grid (even counts skip x = 0 and y = 0 to avoid poles)
+xq = np.linspace(-3.7, 3.7, 24)
+yq = np.linspace(-2.7, 2.7, 18)
+Xq, Yq = np.meshgrid(xq, yq, indexing="xy")
+Zq = Xq + 1j * Yq
+Gq = gamma(Zq)
+Pq = digamma(Zq)
+
+mag_q = np.abs(Gq)
+fin_q = np.isfinite(Gq) & (mag_q > 0)
+safe_mq = np.where(fin_q, mag_q, 1.0)
+lm_q = np.where(fin_q, np.log(safe_mq), np.nan)
+Uq = np.where(fin_q, Gq.real / safe_mq, 0.0)
+Vq = np.where(fin_q, Gq.imag / safe_mq, 0.0)
+
+# Because Gamma has no zeros, Re(Gamma) != 0 everywhere along Im(Gamma) = 0;
+# masking splits the principal atan2 seam (arg = pi) cleanly from arg = 0.
+im_arg_pi = np.where((Gf.real < 0) & (mag_f < 200), Gf.imag, np.nan)
+im_arg_0  = np.where((Gf.real > 0) & (mag_f < 200), Gf.imag, np.nan)
+re_zero   = np.where(mag_f < 200, Gf.real, np.nan)
+psi_re_m  = np.where(np.isfinite(Pf) & (np.abs(Pf) < 30), Pf.real, np.nan)
+psi_im_m  = np.where(np.isfinite(Pf) & (np.abs(Pf) < 30), Pf.imag, np.nan)
+
+fig, axes = plt.subplots(2, 2, figsize=(18, 12.5), constrained_layout=True)
+
+# 1. Top-down unit quiver colored by log|Gamma| + flip boundaries
+ax = axes[0, 0]
+ax.set_facecolor("#dfe4ea")
+q1 = ax.quiver(
+    Xq, Yq, Uq, Vq, np.clip(lm_q, -5.0, 5.0),
+    cmap="viridis", angles="xy", scale_units="xy", scale=3.8,
+    pivot="mid", width=0.0055, edgecolor="k", linewidth=0.18,
+)
+ax.contour(Xf, Yf, im_arg_pi, levels=[0], colors="black", linestyles="--", linewidths=1.3)
+ax.contour(Xf, Yf, im_arg_0, levels=[0], colors="#0b7285", linestyles=":", linewidths=1.3)
+ax.contour(Xf, Yf, psi_re_m, levels=[0], colors="#c92a2a", linewidths=1.5)
+fig.colorbar(q1, ax=ax, label="ln|Γ(s)| (clipped [-5, 5])")
+ax.set_title("1. Unit quiver colored by ln|Γ(s)| + flip curves")
+ax.legend(
+    handles=[
+        Line2D([0], [0], color="black", ls="--", lw=1.3, label="arg=±π seam (Re<0, Im=0)"),
+        Line2D([0], [0], color="#0b7285", ls=":", lw=1.3, label="arg=0 (Re>0, Im=0)"),
+        Line2D([0], [0], color="#c92a2a", lw=1.5, label="Re ψ=0 (∂y arg flips)"),
+    ],
+    loc="upper left", fontsize=7.5, framealpha=0.88,
+)
+
+# 2. Log-length-scaled quiver colored by cyclic phase arg(Gamma)
+ax = axes[0, 1]
+ax.set_facecolor("#dfe4ea")
+len_scale = 0.25 + 0.75 * (np.clip(lm_q, -5.0, 5.0) + 5.0) / 10.0
+q2 = ax.quiver(
+    Xq, Yq, Uq * len_scale, Vq * len_scale, np.angle(Gq),
+    cmap="twilight", norm=Normalize(-np.pi, np.pi),
+    angles="xy", scale_units="xy", scale=3.4,
+    pivot="mid", width=0.0055, edgecolor="k", linewidth=0.18,
+)
+ax.contour(Xf, Yf, Gf.imag, levels=[0], colors="black", linewidths=1.0)
+ax.contour(Xf, Yf, re_zero, levels=[0], colors="#495057", linestyles="--", linewidths=0.9)
+cb2 = fig.colorbar(q2, ax=ax, ticks=[-np.pi, -np.pi/2, 0, np.pi/2, np.pi], label="arg Γ(s)")
+cb2.ax.set_yticklabels(["−π", "−π/2", "0", "π/2", "π"])
+ax.set_title("2. Log-scaled quiver colored by arg Γ(s)")
+
+# 3. Polya vector field conj(Gamma): divergence- and curl-free streamlines
+ax = axes[1, 0]
+cf = ax.contourf(Xf, Yf, np.clip(lm_f, -5.0, 5.0), levels=36, cmap="viridis", alpha=0.92)
+ax.streamplot(xf, yf, Uf_hat, -Vf_hat, color="white", density=1.3, linewidth=0.7, arrowsize=0.85)
+for n in range(4):
+    # Even n: Res = +1/n! (source, '+'); odd n: Res = -1/n! (sink, 'o')
+    ax.scatter(-n, 0, s=55, c="#ffec99" if n % 2 == 0 else "#ff6b6b",
+               edgecolor="k", marker="^" if n % 2 == 0 else "v", zorder=5)
+ax.grid()
+fig.colorbar(cf, ax=ax, label="ln|Γ(s)| (clipped [-5, 5])")
+ax.set_title("3. Pólya streamlines conj(Γ): sources (▲) & sinks (▼)")
+
+# 4. Phase-gradient quiver grad(theta) = (Im psi, Re psi)
+ax = axes[1, 1]
+ax.set_facecolor("#dfe4ea")
+pm_q = np.abs(Pq)
+fp_q = np.isfinite(Pq) & (pm_q > 0)
+safe_pq = np.where(fp_q, pm_q, 1.0)
+gx = np.where(fp_q, Pq.imag / safe_pq, 0.0)
+gy = np.where(fp_q, Pq.real / safe_pq, 0.0)
+q4 = ax.quiver(
+    Xq, Yq, gx, gy, np.clip(Pq.real, -3.0, 3.0),
+    cmap="coolwarm", norm=TwoSlopeNorm(vmin=-3.0, vcenter=0.0, vmax=3.0),
+    angles="xy", scale_units="xy", scale=3.8,
+    pivot="mid", width=0.0055, edgecolor="k", linewidth=0.18,
+)
+ax.contour(Xf, Yf, psi_re_m, levels=[0], colors="black", linewidths=1.7)
+ax.contour(Xf, Yf, psi_im_m, levels=[0], colors="#495057", linestyles="--", linewidths=1.0)
+fig.colorbar(q4, ax=ax, label="∂y arg Γ = Re ψ (blue CW, red CCW)")
+ax.set_title("4. Phase-gradient ∇θ = (Im ψ, Re ψ) & CW/CCW flip")
+
+for ax in axes.flat:
+    ax.set_aspect("equal")
+    ax.set_xlim(-3.8, 3.8)
+    ax.set_ylim(-2.8, 2.8)
+    ax.set_xlabel("Re(s)")
+    ax.set_ylabel("Im(s)")
+
+plt.show()
+```
+
+</details>
+
+<!-- outputs 9 -->
+![007 gamma quiver](Gamma_/007_gamma_quiver.png)
+
+<!-- /outputs -->
+
+
+# Zeta zeros
+
+
+<details class="mathbook-drawing">
+<summary>drawing code, 76 lines</summary>
+
+```python
+#figure: zetazeros
+import mpmath as mp
+import numpy as np
+import matplotlib.pyplot as plt
+
+mp.mp.dps = 20
+
+# First 5 non-trivial zeros rho_n = 1/2 + i*gamma_n
+zeros = [complex(mp.zetazero(k)) for k in range(1, 6)]
+gammas = [z.imag for z in zeros]
+gram_pts = [float(mp.grampoint(n)) for n in range(0, 4)]
+
+# 1D critical line s = 1/2 + i*t
+t_vals = np.linspace(0.0, 35.0, 650)
+# Documented math: Z(t) = exp(i * theta(t)) * zeta(1/2 + i*t) is strictly real
+z_hardy = np.array([float(mp.siegelz(t)) for t in t_vals])
+zeta_line = np.array([complex(mp.zeta(0.5 + 1j * t)) for t in t_vals])
+
+# 2D critical-strip patch containing rho_1, rho_2, rho_3
+xs = np.linspace(-0.2, 1.2, 42)
+ys = np.linspace(12.0, 27.0, 72)
+X, Y = np.meshgrid(xs, ys, indexing="xy")
+Z_grid = np.empty_like(X, dtype=np.complex128)
+for j, y in enumerate(ys):
+    for i, x in enumerate(xs):
+        Z_grid[j, i] = complex(mp.zeta(mp.mpc(float(x), float(y))))
+
+mag = np.abs(Z_grid)
+safe_mag = np.where(mag > 1e-12, mag, 1.0)
+# Normalized Polya vector field conj(zeta(s)) = (Re zeta, -Im zeta) / |zeta|
+Ux = Z_grid.real / safe_mag
+Vy = -Z_grid.imag / safe_mag
+
+fig = plt.figure(figsize=(18, 12.5), constrained_layout=True)
+
+# Panel 1: Hardy Z(t) sign changes and Gram points
+ax1 = fig.add_subplot(2, 2, 1)
+ax1.plot(t_vals, z_hardy, color="#1971c2", lw=1.6, label="Z(t)")
+ax1.axhline(0.0, color="k", lw=0.8)
+ax1.scatter(gammas, [0.0] * len(gammas), c="#e03131", zorder=5, label="Zeros γ₁..γ₅")
+for g in gram_pts:
+    ax1.axvline(g, color="#868e96", ls=":", lw=1.0)
+ax1.set(xlabel="t = Im(s)", ylabel="Z(t)", title="1. Hardy Z(t) along Re(s) = 1/2 (Gram pts dotted)", xticks=[round(g, 2) for g in [0]+gammas])
+ax1.legend(fontsize=8)
+ax1.grid(alpha=0.3)
+
+# Panel 2: Complex-plane trajectory zeta(1/2 + i*t)
+ax2 = fig.add_subplot(2, 2, 2)
+sc = ax2.scatter(zeta_line.real, zeta_line.imag, c=t_vals, cmap="plasma", s=6)
+ax2.plot(zeta_line.real, zeta_line.imag, color="k", alpha=0.25, lw=0.7)
+ax2.scatter([0.0], [0.0], c="#e03131", s=65, marker="x", lw=2.0, zorder=6, label="Origin (all zeros)")
+fig.colorbar(sc, ax=ax2, label="t")
+ax2.set(xlabel="Re ζ(1/2 + it)", ylabel="Im ζ(1/2 + it)", title="2. ζ(1/2 + it) loops threading (0, 0)")
+ax2.set_aspect("equal")
+ax2.legend(fontsize=8)
+ax2.grid(alpha=0.3)
+
+# Panel 3: Polya streamlines conj(zeta) over ln|zeta|
+ax3 = fig.add_subplot(2, 2, 3)
+cf = ax3.contourf(X, Y, np.log(np.clip(mag, 1e-4, 20.0)), levels=30, cmap="viridis")
+ax3.streamplot(xs, ys, Ux, Vy, color="white", density=1.35, linewidth=0.7, arrowsize=0.8)
+ax3.axvline(0.5, color="#ffec99", ls="--", lw=1.0, alpha=0.8)
+ax3.scatter([z.real for z in zeros[:3]], [z.imag for z in zeros[:3]],
+            c="#ff6b6b", edgecolor="k", s=65, zorder=5, label="ρ₁, ρ₂, ρ₃ (saddles)")
+fig.colorbar(cf, ax=ax3, label="ln|ζ(s)|")
+ax3.set(xlabel="Re(s)", ylabel="Im(s)", title="3. Pólya field conj(ζ): saddles (index −1) at zeros")
+ax3.legend(fontsize=8, loc="upper left")
+
+# Panel 4: 3D surface |zeta(s)| showing zero cones on Re(s) = 1/2
+ax4 = fig.add_subplot(2, 2, 4, projection="3d")
+ax4.plot_surface(X, Y, np.clip(mag, 0.0, 4.0), cmap="viridis", alpha=0.88, linewidth=0, antialiased=True)
+ax4.scatter([z.real for z in zeros[:3]], [z.imag for z in zeros[:3]], [0.0, 0.0, 0.0],
+            c="#e03131", s=45, zorder=10)
+ax4.set(xlabel="Re(s)", ylabel="Im(s)", zlabel="|ζ(s)|", title="4. 3D |ζ(s)| dipping to 0 cones")
+
+plt.show()
+```
+
+</details>
+
+<!-- outputs 10 -->
+![008 zetazeros](Gamma_/008_zetazeros.png)
 
 <!-- /outputs -->
