@@ -1083,3 +1083,56 @@ plt.show()
 ![008 zetazeros](Gamma_/008_zetazeros.png)
 
 <!-- /outputs -->
+
+<details class="mathbook-drawing">
+<summary>drawing code, 30 lines</summary>
+
+```python
+# figure: zetazeros2
+
+
+zeros = np.array([complex(mp.zetazero(k)) for k in range(1, 8)])
+zlast = zeros.imag[-1]
+t_vals = np.linspace(0.0, zlast, int(zlast*1.1*20))
+zeta_line = np.array([complex(mp.zeta(0.5 + 1j * t)) for t in t_vals])
+zmask = zeta_line.imag >= 0
+ni=np.where(zmask, zeta_line.imag, np.nan)
+nr=np.where(zmask, zeta_line.real, np.nan)
+_nr=np.where(zmask, np.nan, zeta_line.real)
+_ni=np.where(zmask, np.nan, zeta_line.imag)
+fig = plt.figure(figsize=(10,10), constrained_layout=True)
+ax = fig.add_subplot(1, 1, 1, projection="3d")
+ax.plot([t_vals[0], t_vals[-1]], [0,0],[0,0], color='black', linewidth=0.5)
+ax.plot([0, 0], [-2,2], [0,0], color='black', linewidth=0.5)
+ax.plot([0, 0], [0,0], [-2,2], color='black', linewidth=0.5)
+for z in zeros.imag:
+    ax.plot([z, z], [0.5,1], [0,0], color='black', linewidth=0.5)
+ax.scatter(t_vals, -zeta_line.real, zeta_line.imag,  c=t_vals, cmap="viridis", s=2)
+#ax.plot(t_vals, -nr, ni, color="red",)
+ax.plot(t_vals, -_nr, _ni, color="red", linestyle=":")
+ax.scatter(zeros.imag, np.zeros_like(zeros.real), np.zeros_like(zeros.real), color="black")
+# ax.set(title="2. ζ(1/2 + it) loops threading (0, 0)")
+ax.text(0, 0, 0, s=" ζ(1/2 + it)")
+ax.view_init(15,160)
+ax.set_axis_off()
+plt.tight_layout()
+plt.show()
+
+```
+
+</details>
+
+<!-- outputs 11 -->
+<details class="mathbook-output">
+<summary>stderr: UserWarning: The figure layout has changed to tight</summary>
+
+```text
+<cell>:28: UserWarning: The figure layout has changed to tight
+  plt.tight_layout()
+```
+
+</details>
+
+![009 zetazeros2](Gamma_/009_zetazeros2.png)
+
+<!-- /outputs -->
